@@ -1,3 +1,5 @@
+<img src="brand/header.webp" width="100%" alt="Syria population dashboard: one page for a very large table. 28 million generated records. Synthetic data, not official statistics.">
+
 # Project 09 — Syria Population Dashboard (synthetic data)
 
 ![Dashboard background](powerbi/population%20Dashboard.Report/StaticResources/RegisteredResources/SyriaGlassBackground.jpg)
@@ -51,3 +53,9 @@ scripts   data generator
 sql       table and view
 powerbi   Power BI project (PBIP)
 ```
+
+---
+
+<a href="https://behaajumaa.github.io/"><picture><source media="(prefers-color-scheme: dark)" srcset="brand/mark-dark.svg"><img src="brand/mark-light.svg" width="28" alt="Behaa Jumaa logo"></picture></a>
+
+**Behaa Jumaa**, data analyst. [Portfolio](https://behaajumaa.github.io/) · [LinkedIn](https://www.linkedin.com/in/behaa-jumaa/) · [More projects](https://github.com/Behaajumaa)
