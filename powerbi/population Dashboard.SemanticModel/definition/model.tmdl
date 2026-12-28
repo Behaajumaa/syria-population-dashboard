@@ -1,0 +1,23 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["populationdb1 population_with_age"]
+
+annotation PBI_ProTooling = ["MCP-PBIModeling","DevMode","TMDLView_Desktop"]
+
+ref table 'populationdb1 population_with_age'
+ref table DateTableTemplate_b2db7daa-f253-45fd-be1d-ff1190be90e6
+ref table LocalDateTable_3a6b5fb1-47df-4c4a-a106-81b9ae396c24
+ref table LocalDateTable_137ce126-913e-4320-b57a-9b63eb575705
+ref table Year
+
+ref cultureInfo en-US
+

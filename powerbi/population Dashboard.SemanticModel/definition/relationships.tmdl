@@ -1,0 +1,10 @@
+relationship 6563c404-d6d2-417f-85b4-4d9420fd1c93
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'populationdb1 population_with_age'.date_of_death
+	toColumn: LocalDateTable_3a6b5fb1-47df-4c4a-a106-81b9ae396c24.Date
+
+relationship 7ad13c7a-25b1-478b-a559-21a88fbdf94d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'populationdb1 population_with_age'.date_of_birth
+	toColumn: LocalDateTable_137ce126-913e-4320-b57a-9b63eb575705.Date
+

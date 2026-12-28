@@ -1,0 +1,111 @@
+{
+  "name": "Syria Crystal Teal",
+  "dataColors": [
+    "#3CCFC0",
+    "#0B4A44",
+    "#2A9D8F",
+    "#A9C9C5",
+    "#E9C46A",
+    "#5FE0D2",
+    "#137A70",
+    "#7FB8B1"
+  ],
+  "background": "#0A3A36",
+  "foreground": "#FFFFFF",
+  "tableAccent": "#3CCFC0",
+  "good": "#3CCFC0",
+  "neutral": "#E9C46A",
+  "bad": "#E76F51",
+  "textClasses": {
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "color": "#FFFFFF"
+    },
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "color": "#FFFFFF"
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold",
+      "color": "#FFFFFF"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "color": "#DCEFEC"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "show": false,
+            "transparency": 100
+          }
+        ],
+        "border": [
+          {
+            "show": false
+          }
+        ],
+        "dropShadow": [
+          {
+            "show": false
+          }
+        ],
+        "title": [
+          {
+            "show": false
+          }
+        ],
+        "visualHeader": [
+          {
+            "show": false
+          }
+        ],
+        "categoryAxis": [
+          {
+            "labelColor": {
+              "solid": {
+                "color": "#DCEFEC"
+              }
+            },
+            "titleColor": {
+              "solid": {
+                "color": "#DCEFEC"
+              }
+            }
+          }
+        ],
+        "valueAxis": [
+          {
+            "labelColor": {
+              "solid": {
+                "color": "#DCEFEC"
+              }
+            },
+            "titleColor": {
+              "solid": {
+                "color": "#DCEFEC"
+              }
+            },
+            "gridlineColor": {
+              "solid": {
+                "color": "#5E8F8A"
+              }
+            }
+          }
+        ],
+        "legend": [
+          {
+            "labelColor": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

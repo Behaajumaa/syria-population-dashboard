@@ -1,0 +1,319 @@
+table 'populationdb1 population_with_age'
+	lineageTag: 0a187f1c-9588-43cd-bcb3-0c841a05cf2b
+
+	measure 'Alive Population' =
+			-- people born on or before 31 Dec of the selected year who had not died by then
+			VAR EndDate =
+			    DATE([Selected Year], 12, 31)
+			RETURN
+			    CALCULATE(
+			        COUNTROWS('populationdb1 population_with_age'),
+			        KEEPFILTERS('populationdb1 population_with_age'[date_of_birth] <= EndDate),
+			        KEEPFILTERS(
+			            ISBLANK('populationdb1 population_with_age'[date_of_death])
+			                || 'populationdb1 population_with_age'[date_of_death] > EndDate
+			        )
+			    ) + 0
+		formatString: #,0
+		displayFolder: Year KPIs
+		lineageTag: 27fe626d-5c4a-40f3-b9bf-67549ee998e8
+
+	measure 'Selected Year' = MAX('Year'[Year])
+		formatString: 0
+		displayFolder: Year KPIs
+		lineageTag: f1f3aace-b4ac-4417-b3ea-a5644df0472f
+
+	measure Births =
+			VAR StartDate = DATE(MIN('Year'[Year]), 1, 1)
+			VAR EndDate = DATE(MAX('Year'[Year]), 12, 31)
+			RETURN
+			    CALCULATE(
+			        COUNTROWS('populationdb1 population_with_age'),
+			        KEEPFILTERS('populationdb1 population_with_age'[date_of_birth] >= StartDate
+			            && 'populationdb1 population_with_age'[date_of_birth] <= EndDate)
+			    ) + 0
+		formatString: #,0
+		displayFolder: Year KPIs
+		lineageTag: 0162fc0e-f4c2-4b5e-b46f-09b220691a63
+
+	measure Deaths =
+			VAR StartDate = DATE(MIN('Year'[Year]), 1, 1)
+			VAR EndDate = DATE(MAX('Year'[Year]), 12, 31)
+			RETURN
+			    CALCULATE(
+			        COUNTROWS('populationdb1 population_with_age'),
+			        KEEPFILTERS('populationdb1 population_with_age'[date_of_death] >= StartDate
+			            && 'populationdb1 population_with_age'[date_of_death] <= EndDate)
+			    ) + 0
+		formatString: #,0
+		displayFolder: Year KPIs
+		lineageTag: 1d07a5d6-c92b-4900-a6b8-068a5b0695a4
+
+	measure 'Age 0-20' =
+			VAR Y = [Selected Year]
+			RETURN
+			    CALCULATE(
+			        [Alive Population],
+			        KEEPFILTERS('populationdb1 population_with_age'[date_of_birth] >= DATE(Y - 20, 1, 1))
+			    ) + 0
+		formatString: #,0
+		displayFolder: Year KPIs\Age Groups
+		lineageTag: c1261cc5-b0d7-4fec-b169-6da2f9242014
+
+	measure 'Age 21-40' =
+			VAR Y = [Selected Year]
+			RETURN
+			    CALCULATE(
+			        [Alive Population],
+			        KEEPFILTERS('populationdb1 population_with_age'[date_of_birth] >= DATE(Y - 40, 1, 1)
+			            && 'populationdb1 population_with_age'[date_of_birth] <= DATE(Y - 21, 12, 31))
+			    ) + 0
+		formatString: #,0
+		displayFolder: Year KPIs\Age Groups
+		lineageTag: d76e2533-0576-47db-913e-4c2847c277d1
+
+	measure 'Age 41-60' =
+			VAR Y = [Selected Year]
+			RETURN
+			    CALCULATE(
+			        [Alive Population],
+			        KEEPFILTERS('populationdb1 population_with_age'[date_of_birth] >= DATE(Y - 60, 1, 1)
+			            && 'populationdb1 population_with_age'[date_of_birth] <= DATE(Y - 41, 12, 31))
+			    ) + 0
+		formatString: #,0
+		displayFolder: Year KPIs\Age Groups
+		lineageTag: 44a85e87-3455-4709-a6f9-322119615859
+
+	measure 'Age 60+' =
+			VAR Y = [Selected Year]
+			RETURN
+			    CALCULATE(
+			        [Alive Population],
+			        KEEPFILTERS('populationdb1 population_with_age'[date_of_birth] <= DATE(Y - 61, 12, 31))
+			    ) + 0
+		formatString: #,0
+		displayFolder: Year KPIs\Age Groups
+		lineageTag: 66dbc9cd-4359-4f6b-a8a2-0480e715acb0
+
+	measure 'Inside Syria' =
+			CALCULATE(
+			    [Alive Population],
+			    KEEPFILTERS('populationdb1 population_with_age'[current_location_status] = "Inside Syria")
+			) + 0
+		formatString: #,0
+		displayFolder: Year KPIs\Location
+		lineageTag: 04a80383-b93a-4ec0-af12-79a3601e38aa
+
+	measure 'Outside Syria' =
+			CALCULATE(
+			    [Alive Population],
+			    KEEPFILTERS('populationdb1 population_with_age'[current_location_status] = "Outside Syria")
+			) + 0
+		formatString: #,0
+		displayFolder: Year KPIs\Location
+		lineageTag: 7e53a465-b200-4b82-b353-accbacd00b55
+
+	measure 'Total Population' = [Alive Population]
+		formatString: #,0
+		displayFolder: Dashboard\KPIs
+		lineageTag: 0b317894-13ed-4751-9993-32e0202f3c92
+
+	measure Males = CALCULATE([Alive Population], KEEPFILTERS(UPPER(LEFT('populationdb1 population_with_age'[gender], 1)) = "M")) + 0
+		formatString: #,0
+		displayFolder: Dashboard\Gender
+		lineageTag: 85beaa8d-5d0d-4c37-862d-29a9e8f2669a
+
+	measure Females = CALCULATE([Alive Population], KEEPFILTERS(UPPER(LEFT('populationdb1 population_with_age'[gender], 1)) = "F")) + 0
+		formatString: #,0
+		displayFolder: Dashboard\Gender
+		lineageTag: b2b0e743-b9cc-4ee1-91ee-cae3ff3d531c
+
+	measure 'Males %' = DIVIDE([Males], [Males] + [Females])
+		formatString: 0%
+		displayFolder: Dashboard\Gender
+		lineageTag: 7a388442-bb87-45e9-b066-e3d957cc18c8
+
+	measure 'Females %' = DIVIDE([Females], [Males] + [Females])
+		formatString: 0%
+		displayFolder: Dashboard\Gender
+		lineageTag: afb49e6a-0c72-4bef-814d-b6e60d1de861
+
+	measure 'Males Label' = FORMAT(DIVIDE([Males], 1000000), "0.0") & " Million"
+		displayFolder: Dashboard\Gender
+		lineageTag: 9210ace5-d6ae-4469-a04b-04c40d4a7685
+
+	measure 'Females Label' = FORMAT(DIVIDE([Females], 1000000), "0.0") & " Million"
+		displayFolder: Dashboard\Gender
+		lineageTag: e87ba100-9376-4fdd-9306-2ddda2aa64e8
+
+	measure 'Inside %' = DIVIDE([Inside Syria], [Inside Syria] + [Outside Syria])
+		formatString: 0%
+		displayFolder: Dashboard\Location
+		lineageTag: 93da3a5d-1215-4abe-9fae-e31667d65eb6
+
+	measure 'Outside %' = DIVIDE([Outside Syria], [Inside Syria] + [Outside Syria])
+		formatString: 0%
+		displayFolder: Dashboard\Location
+		lineageTag: 4f3ecefa-b443-4c8e-9399-6d68510f18a2
+
+	measure 'Inside Label' = "Currently inside the country:  " & FORMAT(DIVIDE([Inside Syria], 1000000), "0.0") & " M  (" & FORMAT([Inside %], "0%") & ")"
+		displayFolder: Dashboard\Location
+		lineageTag: 0356a901-6d62-4986-b9f8-bacbe51fcc39
+
+	measure 'Outside Label' = "Currently outside the country:  " & FORMAT(DIVIDE([Outside Syria], 1000000), "0.0") & " M  (" & FORMAT([Outside %], "0%") & ")"
+		displayFolder: Dashboard\Location
+		lineageTag: a4009744-dff2-444d-a6ca-bedb6691b665
+
+	measure 'Ages 0-20' = DIVIDE([Age 0-20], [Alive Population])
+		formatString: 0%
+		displayFolder: Dashboard\Age
+		lineageTag: 7de9d4b4-2c2a-42e0-a5ba-7b768b83be05
+
+	measure 'Ages 21-40' = DIVIDE([Age 21-40], [Alive Population])
+		formatString: 0%
+		displayFolder: Dashboard\Age
+		lineageTag: 7bace325-6513-4198-8876-5dde5a121f78
+
+	measure 'Ages 41-60' = DIVIDE([Age 41-60], [Alive Population])
+		formatString: 0%
+		displayFolder: Dashboard\Age
+		lineageTag: cb8c6bd3-de8f-4769-a357-2f034ec61431
+
+	measure 'Ages 60+' = DIVIDE([Age 60+], [Alive Population])
+		formatString: 0%
+		displayFolder: Dashboard\Age
+		lineageTag: cbd85f25-4687-45d3-b26e-726b46bffc6f
+
+	measure 'Compare Year' = [Selected Year] - 10
+		formatString: 0
+		displayFolder: Dashboard\Comparison
+		lineageTag: cc7ca4f6-c77c-403c-a855-419caf0573ef
+
+	measure 'Population Compare Year' =
+			VAR CY = [Selected Year] - 10
+			RETURN
+			    CALCULATE([Alive Population], TREATAS({ CY }, 'Year'[Year]))
+		formatString: #,0
+		displayFolder: Dashboard\Comparison
+		lineageTag: 0fa8c953-5545-4c5b-bac3-e503ec1d92ac
+
+	measure 'Growth vs Compare %' = DIVIDE([Alive Population] - [Population Compare Year], [Population Compare Year])
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Dashboard\Comparison
+		lineageTag: d8fe75cd-e109-49a4-9f46-95c2c4a2c4e5
+
+	measure 'Header Compare Text' = "vs " & FORMAT([Compare Year], "0") & " AD   " & FORMAT([Growth vs Compare %], "+0.0%;-0.0%;0.0%")
+		displayFolder: Dashboard\Comparison
+		lineageTag: 75bef1a0-e067-4074-98cf-b663381ded7d
+
+	column national_id
+		dataType: int64
+		lineageTag: fa7ee1aa-8a99-4d27-b8b1-134663e73be1
+		summarizeBy: count
+		sourceColumn: national_id
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column gender
+		dataType: string
+		lineageTag: 0e066639-a63d-4c9d-8d24-15e48783345c
+		summarizeBy: none
+		sourceColumn: gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column city_of_origin
+		dataType: string
+		lineageTag: 820237d6-b4fe-4e67-8b8e-a97e5cfa588e
+		summarizeBy: none
+		sourceColumn: city_of_origin
+
+		annotation SummarizationSetBy = Automatic
+
+	column current_location_status
+		dataType: string
+		lineageTag: 80559fc6-1d48-428a-853b-68af7145c6f1
+		summarizeBy: none
+		sourceColumn: current_location_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_of_birth
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 55647bd0-bb6e-4d5d-90ff-0074ceb195d1
+		summarizeBy: none
+		sourceColumn: date_of_birth
+
+		variation Variation
+			isDefault
+			relationship: 7ad13c7a-25b1-478b-a559-21a88fbdf94d
+			defaultHierarchy: LocalDateTable_137ce126-913e-4320-b57a-9b63eb575705.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column date_of_death = ```
+			
+			VAR BirthDate =
+			    'populationdb1 population_with_age'[date_of_birth]
+			VAR DeathAge =
+			    RANDBETWEEN(1, 95)
+			VAR DeathYear =
+			    YEAR(BirthDate) + DeathAge
+			VAR DeathDate =
+			    DATE(
+			        DeathYear,
+			        MONTH(BirthDate),
+			        MIN(
+			            DAY(BirthDate),
+			            DAY(EOMONTH(DATE(DeathYear, MONTH(BirthDate), 1), 0))
+			        )
+			    )
+			RETURN
+			    -- only keep deaths that have already happened (no future dates)
+			    IF(DeathDate <= TODAY(), DeathDate, BLANK())
+			
+			```
+		formatString: Long Date
+		lineageTag: 58b755c1-023f-4174-bc1a-8e9e9447e5cc
+		summarizeBy: none
+
+		variation Variation
+			isDefault
+			relationship: 6563c404-d6d2-417f-85b4-4d9420fd1c93
+			defaultHierarchy: LocalDateTable_3a6b5fb1-47df-4c4a-a106-81b9ae396c24.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column alive_status_clean = ```
+			
+			IF(
+			    ISBLANK('populationdb1 population_with_age'[date_of_death]),
+			    "Alive",
+			    "Deceased"
+			)
+			
+			```
+		lineageTag: 9aa5beb8-ddfd-452b-a31e-206512481f27
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'populationdb1 population_with_age' = m
+		mode: import
+		source =
+				let
+				    Source = MySQL.Database("localhost:3306", "populationdb1", [ReturnSingleDatabase=true]),
+				    populationdb1_population_with_age = Source{[Schema="populationdb1",Item="population_with_age"]}[Data],
+				    #"Removed Columns" = Table.RemoveColumns(populationdb1_population_with_age,{"alive_status", "Age"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

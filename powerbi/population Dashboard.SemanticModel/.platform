@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "population Dashboard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "a80bfcce-2bf2-4e6f-8fc3-5768cd9a0ea5"
+  }
+}

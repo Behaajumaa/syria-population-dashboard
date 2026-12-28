@@ -1,0 +1,17 @@
+table Year
+	lineageTag: 2b1d1f86-fd2a-4e8f-bc92-89ad2a9e3588
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 755d3da7-2b50-4d09-a1d8-3499fbf28a14
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Year = calculated
+		mode: import
+		source = SELECTCOLUMNS(GENERATESERIES(2000, 2026, 1), "Year", [Value])
+

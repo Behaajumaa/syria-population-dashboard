@@ -1,0 +1,14 @@
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+__pycache__/
+
+# Power BI local cache/settings, large exports and data
+**/.pbi/
+*.abf
+*.pbix
+*.csv
+PopulationDB.sql
+
+# Credentials
+.env

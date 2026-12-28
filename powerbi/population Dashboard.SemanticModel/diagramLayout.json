@@ -1,0 +1,48 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 137.35380761352,
+            "y": 0
+          },
+          "nodeIndex": "populationdb1 population_with_age",
+          "nodeLineageTag": "0a187f1c-9588-43cd-bcb3-0c841a05cf2b",
+          "size": {
+            "height": 574.68686709481153,
+            "width": 342.38425284995719
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 526.27068284108077,
+            "y": 326.54281710960561
+          },
+          "nodeIndex": "Year",
+          "nodeLineageTag": "2b1d1f86-fd2a-4e8f-bc92-89ad2a9e3588",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 94.1096121603613,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}
