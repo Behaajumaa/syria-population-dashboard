@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "citySlicer",
   "position": {
-    "x": 730.63380281690149,
-    "y": 52.112676056338032,
-    "z": 18000,
+    "x": 730.6338028169015,
+    "y": 52.11267605633803,
+    "z": 14000,
     "height": 58,
     "width": 230,
-    "tabOrder": 18000
+    "tabOrder": 14000
   },
   "visual": {
     "visualType": "slicer",

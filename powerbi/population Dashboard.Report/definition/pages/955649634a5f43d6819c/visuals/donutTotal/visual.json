@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "donutTotal",
   "position": {
     "x": 782,
     "y": 820,
-    "z": 20000,
+    "z": 16000,
     "height": 94,
     "width": 136,
-    "tabOrder": 20000
+    "tabOrder": 16000
   },
   "visual": {
     "visualType": "card",

@@ -1,19 +1,39 @@
 table 'populationdb1 population_with_age'
 	lineageTag: 0a187f1c-9588-43cd-bcb3-0c841a05cf2b
 
-	measure 'Alive Population' =
-			-- people born on or before 31 Dec of the selected year who had not died by then
+	measure 'Alive Population' = ```
+			
+			-- born here + arrived - died - left, up to 31 Dec of the selected year
 			VAR EndDate =
 			    DATE([Selected Year], 12, 31)
-			RETURN
+			VAR BornHere =
 			    CALCULATE(
-			        COUNTROWS('populationdb1 population_with_age'),
+			        SUM('populationdb1 population_with_age'[people]),
 			        KEEPFILTERS('populationdb1 population_with_age'[date_of_birth] <= EndDate),
-			        KEEPFILTERS(
-			            ISBLANK('populationdb1 population_with_age'[date_of_death])
-			                || 'populationdb1 population_with_age'[date_of_death] > EndDate
-			        )
-			    ) + 0
+			        KEEPFILTERS(ISBLANK('populationdb1 population_with_age'[date_of_arrival]))
+			    )
+			VAR Arrived =
+			    CALCULATE(
+			        SUM('populationdb1 population_with_age'[people]),
+			        KEEPFILTERS('populationdb1 population_with_age'[date_of_arrival] >= DATE(1900, 1, 1)
+			            && 'populationdb1 population_with_age'[date_of_arrival] <= EndDate)
+			    )
+			VAR Died =
+			    CALCULATE(
+			        SUM('populationdb1 population_with_age'[people]),
+			        KEEPFILTERS('populationdb1 population_with_age'[date_of_death] >= DATE(1900, 1, 1)
+			            && 'populationdb1 population_with_age'[date_of_death] <= EndDate)
+			    )
+			VAR Departed =
+			    CALCULATE(
+			        SUM('populationdb1 population_with_age'[people]),
+			        KEEPFILTERS('populationdb1 population_with_age'[date_of_departure] >= DATE(1900, 1, 1)
+			            && 'populationdb1 population_with_age'[date_of_departure] <= EndDate)
+			    )
+			RETURN
+			    BornHere + Arrived - Died - Departed + 0
+			
+			```
 		formatString: #,0
 		displayFolder: Year KPIs
 		lineageTag: 27fe626d-5c4a-40f3-b9bf-67549ee998e8
@@ -23,28 +43,36 @@ table 'populationdb1 population_with_age'
 		displayFolder: Year KPIs
 		lineageTag: f1f3aace-b4ac-4417-b3ea-a5644df0472f
 
-	measure Births =
+	measure Births = ```
+			
 			VAR StartDate = DATE(MIN('Year'[Year]), 1, 1)
 			VAR EndDate = DATE(MAX('Year'[Year]), 12, 31)
 			RETURN
+			    -- people who arrived later as migrants were not born in the country, so they are not counted
 			    CALCULATE(
-			        COUNTROWS('populationdb1 population_with_age'),
+			        SUM('populationdb1 population_with_age'[people]),
 			        KEEPFILTERS('populationdb1 population_with_age'[date_of_birth] >= StartDate
-			            && 'populationdb1 population_with_age'[date_of_birth] <= EndDate)
+			            && 'populationdb1 population_with_age'[date_of_birth] <= EndDate),
+			        KEEPFILTERS(ISBLANK('populationdb1 population_with_age'[date_of_arrival]))
 			    ) + 0
+			
+			```
 		formatString: #,0
 		displayFolder: Year KPIs
 		lineageTag: 0162fc0e-f4c2-4b5e-b46f-09b220691a63
 
-	measure Deaths =
+	measure Deaths = ```
+			
 			VAR StartDate = DATE(MIN('Year'[Year]), 1, 1)
 			VAR EndDate = DATE(MAX('Year'[Year]), 12, 31)
 			RETURN
 			    CALCULATE(
-			        COUNTROWS('populationdb1 population_with_age'),
+			        SUM('populationdb1 population_with_age'[people]),
 			        KEEPFILTERS('populationdb1 population_with_age'[date_of_death] >= StartDate
 			            && 'populationdb1 population_with_age'[date_of_death] <= EndDate)
 			    ) + 0
+			
+			```
 		formatString: #,0
 		displayFolder: Year KPIs
 		lineageTag: 1d07a5d6-c92b-4900-a6b8-068a5b0695a4
@@ -95,20 +123,36 @@ table 'populationdb1 population_with_age'
 		displayFolder: Year KPIs\Age Groups
 		lineageTag: 66dbc9cd-4359-4f6b-a8a2-0480e715acb0
 
-	measure 'Inside Syria' =
-			CALCULATE(
-			    [Alive Population],
-			    KEEPFILTERS('populationdb1 population_with_age'[current_location_status] = "Inside Syria")
-			) + 0
+	measure 'Inside Syria' = ```
+			
+			-- everyone alive in the selected year who is not abroad
+			[Alive Population] - [Outside Syria]
+			
+			```
 		formatString: #,0
 		displayFolder: Year KPIs\Location
 		lineageTag: 04a80383-b93a-4ec0-af12-79a3601e38aa
 
-	measure 'Outside Syria' =
-			CALCULATE(
-			    [Alive Population],
-			    KEEPFILTERS('populationdb1 population_with_age'[current_location_status] = "Outside Syria")
-			) + 0
+	measure 'Outside Syria' = ```
+			
+			-- simulated: today's location status adjusted by the yearly shares in 'Migration Assumptions'
+			VAR Y = [Selected Year]
+			VAR ShareOut = LOOKUPVALUE('Migration Assumptions'[Share Abroad (Outside)], 'Migration Assumptions'[Year], Y)
+			VAR ShareIn = LOOKUPVALUE('Migration Assumptions'[Share Abroad (Inside)], 'Migration Assumptions'[Year], Y)
+			VAR StatusOutside =
+			    CALCULATE(
+			        [Alive Population],
+			        KEEPFILTERS('populationdb1 population_with_age'[current_location_status] = "Outside Syria")
+			    )
+			VAR StatusInside =
+			    CALCULATE(
+			        [Alive Population],
+			        KEEPFILTERS('populationdb1 population_with_age'[current_location_status] = "Inside Syria")
+			    )
+			RETURN
+			    ROUND(StatusOutside * ShareOut + StatusInside * ShareIn, 0) + 0
+			
+			```
 		formatString: #,0
 		displayFolder: Year KPIs\Location
 		lineageTag: 7e53a465-b200-4b82-b353-accbacd00b55
@@ -156,11 +200,11 @@ table 'populationdb1 population_with_age'
 		displayFolder: Dashboard\Location
 		lineageTag: 4f3ecefa-b443-4c8e-9399-6d68510f18a2
 
-	measure 'Inside Label' = "Currently inside the country:  " & FORMAT(DIVIDE([Inside Syria], 1000000), "0.0") & " M  (" & FORMAT([Inside %], "0%") & ")"
+	measure 'Inside Label' = "Inside in " & [Selected Year] & ":  " & FORMAT(DIVIDE([Inside Syria], 1000000), "0.0") & "M (" & FORMAT([Inside %], "0%") & ")"
 		displayFolder: Dashboard\Location
 		lineageTag: 0356a901-6d62-4986-b9f8-bacbe51fcc39
 
-	measure 'Outside Label' = "Currently outside the country:  " & FORMAT(DIVIDE([Outside Syria], 1000000), "0.0") & " M  (" & FORMAT([Outside %], "0%") & ")"
+	measure 'Outside Label' = "Outside in " & [Selected Year] & ":  " & FORMAT(DIVIDE([Outside Syria], 1000000), "0.0") & "M (" & FORMAT([Outside %], "0%") & ")"
 		displayFolder: Dashboard\Location
 		lineageTag: a4009744-dff2-444d-a6ca-bedb6691b665
 
@@ -202,19 +246,23 @@ table 'populationdb1 population_with_age'
 		displayFolder: Dashboard\Comparison
 		lineageTag: d8fe75cd-e109-49a4-9f46-95c2c4a2c4e5
 
-	measure 'Header Compare Text' = "vs " & FORMAT([Compare Year], "0") & " AD   " & FORMAT([Growth vs Compare %], "+0.0%;-0.0%;0.0%")
+	measure 'Header Compare Text' = "vs " & FORMAT([Compare Year], "0") & "    " & FORMAT([Growth vs Compare %], "+0.0%;-0.0%;0.0%")
 		displayFolder: Dashboard\Comparison
 		lineageTag: 75bef1a0-e067-4074-98cf-b663381ded7d
 
-	column national_id
-		dataType: int64
-		lineageTag: fa7ee1aa-8a99-4d27-b8b1-134663e73be1
-		summarizeBy: count
-		sourceColumn: national_id
+	/// Label points for the inside/outside line chart: 2010, 2023 and 2026 only.
+	measure 'Inside Key Points' = IF([Selected Year] IN {2010, 2023, 2026}, [Inside Syria])
+		displayFolder: Dashboard\Location
+		lineageTag: 6cd9503a-34f4-4b96-a838-7918dc74caf8
 
-		annotation SummarizationSetBy = User
+		formatStringDefinition = IF([Selected Year] = 2010, """Inside ""0,,.0""M""", "0,,.0""M""")
 
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
+	/// Label points for the inside/outside line chart: 2023 and 2026 only.
+	measure 'Outside Key Points' = IF([Selected Year] IN {2023, 2026}, [Outside Syria])
+		displayFolder: Dashboard\Location
+		lineageTag: decbd293-b718-4d11-a465-12e3a577756c
+
+		formatStringDefinition = IF([Selected Year] = 2023, """Outside ""0,,.0""M""", "0,,.0""M""")
 
 	column gender
 		dataType: string
@@ -258,24 +306,8 @@ table 'populationdb1 population_with_age'
 
 	column date_of_death = ```
 			
-			VAR BirthDate =
-			    'populationdb1 population_with_age'[date_of_birth]
-			VAR DeathAge =
-			    RANDBETWEEN(1, 95)
-			VAR DeathYear =
-			    YEAR(BirthDate) + DeathAge
-			VAR DeathDate =
-			    DATE(
-			        DeathYear,
-			        MONTH(BirthDate),
-			        MIN(
-			            DAY(BirthDate),
-			            DAY(EOMONTH(DATE(DeathYear, MONTH(BirthDate), 1), 0))
-			        )
-			    )
-			RETURN
-			    -- only keep deaths that have already happened (no future dates)
-			    IF(DeathDate <= TODAY(), DeathDate, BLANK())
+			-- fixed date from the database, so the numbers no longer change on refresh
+			'populationdb1 population_with_age'[death_date_source]
 			
 			```
 		formatString: Long Date
@@ -303,15 +335,76 @@ table 'populationdb1 population_with_age'
 
 		annotation SummarizationSetBy = Automatic
 
+	column death_date_source
+		dataType: dateTime
+		isHidden
+		formatString: Short Date
+		lineageTag: e259475a-c431-4462-927e-3388afa5253f
+		summarizeBy: none
+		sourceColumn: death_date_source
+
+		variation Variation
+			isDefault
+			relationship: 4572edea-bb6d-4a6d-8582-05b4214741b6
+			defaultHierarchy: LocalDateTable_a9619afa-881a-426c-829c-7945c4a2bcce.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column date_of_arrival
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: ea273e44-11f6-4bcc-b7a7-e20b654c6382
+		summarizeBy: none
+		sourceColumn: date_of_arrival
+
+		variation Variation
+			isDefault
+			relationship: ab80f1e9-81de-46d3-92c7-1b0c854e5c35
+			defaultHierarchy: LocalDateTable_691e13d9-96de-47f3-8231-34aae8b3293b.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column date_of_departure
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: f93b627f-c7c4-4fc6-a8d4-650cfbd492b4
+		summarizeBy: none
+		sourceColumn: date_of_departure
+
+		variation Variation
+			isDefault
+			relationship: 346c8f3a-baac-407b-91cc-8bcf6bd2c806
+			defaultHierarchy: LocalDateTable_453950cb-861a-41ed-9220-87a0e50b427f.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Number of people with the same gender, city, status and birth, arrival, death and departure years.
+	column people
+		dataType: int64
+		formatString: #,0
+		lineageTag: 40987c60-b22f-47c2-8d2c-c0913ccf7d66
+		summarizeBy: sum
+		sourceColumn: people
+
 	partition 'populationdb1 population_with_age' = m
 		mode: import
 		source =
 				let
-				    Source = MySQL.Database("localhost:3306", "populationdb1", [ReturnSingleDatabase=true]),
-				    populationdb1_population_with_age = Source{[Schema="populationdb1",Item="population_with_age"]}[Data],
-				    #"Removed Columns" = Table.RemoveColumns(populationdb1_population_with_age,{"alive_status", "Age"})
+				    // population_real holds 33.5M people. Totals, births and deaths follow UN figures for 2000-2011; 2012-2026 is simulated.
+				    Source = MySQL.Database("localhost:3306", "populationdb1", [ReturnSingleDatabase=true, CommandTimeout=#duration(0, 0, 30, 0)]),
+				    population_real = Source{[Schema="populationdb1",Item="population_real"]}[Data],
+				    // The dashboard works by year, so people with the same details are loaded as one row with a count.
+				    #"Birth Year" = Table.AddColumn(population_real, "birth_year", each Date.Year([date_of_birth]), Int64.Type),
+				    #"Arrival Year" = Table.AddColumn(#"Birth Year", "arrival_year", each Date.Year([date_of_arrival]), Int64.Type),
+				    #"Death Year" = Table.AddColumn(#"Arrival Year", "death_year", each Date.Year([date_of_death]), Int64.Type),
+				    #"Departure Year" = Table.AddColumn(#"Death Year", "departure_year", each Date.Year([date_of_departure]), Int64.Type),
+				    #"Grouped" = Table.Group(#"Departure Year", {"gender", "city_of_origin", "current_location_status", "birth_year", "arrival_year", "death_year", "departure_year"}, {{"people", each Table.RowCount(_), Int64.Type}}),
+				    // Dates are stored as 1 July of their year.
+				    ToDate = (y) => if y = null then null else #date(Number.From(y), 7, 1),
+				    #"As Dates" = Table.TransformColumns(#"Grouped", {{"birth_year", ToDate, type nullable date}, {"arrival_year", ToDate, type nullable date}, {"death_year", ToDate, type nullable date}, {"departure_year", ToDate, type nullable date}}),
+				    #"Renamed" = Table.RenameColumns(#"As Dates", {{"birth_year", "date_of_birth"}, {"arrival_year", "date_of_arrival"}, {"death_year", "death_date_source"}, {"departure_year", "date_of_departure"}})
 				in
-				    #"Removed Columns"
+				    #"Renamed"
 
 	annotation PBI_NavigationStepName = Navigation
 

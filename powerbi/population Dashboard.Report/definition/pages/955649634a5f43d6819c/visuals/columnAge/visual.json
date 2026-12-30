@@ -1,9 +1,9 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "columnAge",
   "position": {
-    "x": 1289.3751430533302,
-    "y": 401.84206912336919,
+    "x": 1290,
+    "y": 410,
     "z": 12000,
     "height": 595,
     "width": 530,
@@ -201,7 +201,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -231,13 +231,6 @@
               }
             },
             "showTitle": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            },
-            "showGradientLegend": {
               "expr": {
                 "Literal": {
                   "Value": "false"
