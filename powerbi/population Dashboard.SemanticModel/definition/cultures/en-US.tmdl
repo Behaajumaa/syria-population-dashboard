@@ -2,92 +2,36 @@ cultureInfo en-US
 
 	linguisticMetadata =
 			{
-			  "Version": "2.0.0",
+			  "Version": "1.0.0",
 			  "Language": "en-US",
 			  "Entities": {
 			    "populationdb1_population_with_age.age_020": {
-			      "Definition": {
-			        "Binding": {
-			          "ConceptualEntity": "populationdb1 population_with_age",
-			          "ConceptualProperty": "Age 0-20"
-			        }
+			      "Binding": {
+			        "ConceptualEntity": "populationdb1 population_with_age",
+			        "ConceptualProperty": "Age 0-20"
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Ages 0-20": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "populationdb1_population_with_age.age_2140": {
-			      "Definition": {
-			        "Binding": {
-			          "ConceptualEntity": "populationdb1 population_with_age",
-			          "ConceptualProperty": "Age 21-40"
-			        }
+			      "Binding": {
+			        "ConceptualEntity": "populationdb1 population_with_age",
+			        "ConceptualProperty": "Age 21-40"
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Ages 21-40": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "populationdb1_population_with_age.age_4160": {
-			      "Definition": {
-			        "Binding": {
-			          "ConceptualEntity": "populationdb1 population_with_age",
-			          "ConceptualProperty": "Age 41-60"
-			        }
+			      "Binding": {
+			        "ConceptualEntity": "populationdb1 population_with_age",
+			        "ConceptualProperty": "Age 41-60"
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Ages 41-60": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "populationdb1_population_with_age.age_60": {
-			      "Definition": {
-			        "Binding": {
-			          "ConceptualEntity": "populationdb1 population_with_age",
-			          "ConceptualProperty": "Age 60+"
-			        }
+			      "Binding": {
+			        "ConceptualEntity": "populationdb1 population_with_age",
+			        "ConceptualProperty": "Age 60+"
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Ages 60+": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    }
 			  }
 			}

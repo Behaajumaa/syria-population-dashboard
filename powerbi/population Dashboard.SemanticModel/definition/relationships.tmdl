@@ -8,3 +8,18 @@ relationship 7ad13c7a-25b1-478b-a559-21a88fbdf94d
 	fromColumn: 'populationdb1 population_with_age'.date_of_birth
 	toColumn: LocalDateTable_137ce126-913e-4320-b57a-9b63eb575705.Date
 
+relationship 4572edea-bb6d-4a6d-8582-05b4214741b6
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'populationdb1 population_with_age'.death_date_source
+	toColumn: LocalDateTable_a9619afa-881a-426c-829c-7945c4a2bcce.Date
+
+relationship ab80f1e9-81de-46d3-92c7-1b0c854e5c35
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'populationdb1 population_with_age'.date_of_arrival
+	toColumn: LocalDateTable_691e13d9-96de-47f3-8231-34aae8b3293b.Date
+
+relationship 346c8f3a-baac-407b-91cc-8bcf6bd2c806
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'populationdb1 population_with_age'.date_of_departure
+	toColumn: LocalDateTable_453950cb-861a-41ed-9220-87a0e50b427f.Date
+
