@@ -1,0 +1,42 @@
+/// SIMULATED yearly shares that drive Inside Syria / Outside Syria. Edit the numbers here to change the curve. Not official statistics.
+table 'Migration Assumptions'
+	lineageTag: e2ad2f7b-bd1f-4a99-8b8f-c8da02bcde7b
+
+	column Year
+		lineageTag: 853f390f-e628-497e-add9-7900a5a0f028
+		isNameInferred
+		sourceColumn: [Year]
+
+	column 'Share Abroad (Outside)'
+		lineageTag: 37e19fb7-d9ef-4076-86e7-37508d5a2813
+		isNameInferred
+		sourceColumn: [Share Abroad (Outside)]
+
+	column 'Share Abroad (Inside)'
+		lineageTag: 7f03e589-1c59-4550-a7eb-96f073ba4874
+		isNameInferred
+		sourceColumn: [Share Abroad (Inside)]
+
+	partition 'Migration Assumptions' = calculated
+		mode: import
+		source = ```
+				
+				-- Before 2011 the UN total counts people living in Syria only, so nobody is counted as outside.
+				-- Outside = people who left since 2011. SIMULATED: rises to about 6.8M in 2023, then about 2M return in 2025.
+				-- Share Abroad (Outside): of people whose status today is Outside Syria, the share already abroad that year
+				-- Share Abroad (Inside): of people whose status today is Inside Syria, the share who were abroad that year and later returned
+				DATATABLE(
+				    "Year", INTEGER,
+				    "Share Abroad (Outside)", DOUBLE,
+				    "Share Abroad (Inside)", DOUBLE,
+				    {
+				        {2000, 0, 0}, {2001, 0, 0}, {2002, 0, 0}, {2003, 0, 0}, {2004, 0, 0}, {2005, 0, 0}, {2006, 0, 0}, {2007, 0, 0}, {2008, 0, 0}, {2009, 0, 0}, {2010, 0, 0},
+				        {2011, 0.0180, 0.0020}, {2012, 0.1239, 0.0139}, {2013, 0.4184, 0.0471}, {2014, 0.6704, 0.0754},
+				        {2015, 0.8305, 0.0935}, {2016, 0.9190, 0.1034}, {2017, 0.9840, 0.1107}, {2018, 1, 0.1166},
+				        {2019, 1, 0.1180}, {2020, 1, 0.1172}, {2021, 1, 0.1164}, {2022, 1, 0.1156},
+				        {2023, 1, 0.1125}, {2024, 1, 0.0992}, {2025, 1, 0.0136}, {2026, 1, 0.0032}
+				    }
+				)
+				
+				```
+

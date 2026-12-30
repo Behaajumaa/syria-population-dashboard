@@ -18,6 +18,10 @@ ref table DateTableTemplate_b2db7daa-f253-45fd-be1d-ff1190be90e6
 ref table LocalDateTable_3a6b5fb1-47df-4c4a-a106-81b9ae396c24
 ref table LocalDateTable_137ce126-913e-4320-b57a-9b63eb575705
 ref table Year
+ref table 'Migration Assumptions'
+ref table LocalDateTable_a9619afa-881a-426c-829c-7945c4a2bcce
+ref table LocalDateTable_691e13d9-96de-47f3-8231-34aae8b3293b
+ref table LocalDateTable_453950cb-861a-41ed-9220-87a0e50b427f
 
 ref cultureInfo en-US
 

@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "cityLabel",
   "position": {
-    "x": 644.59459459459458,
-    "y": 60.810810810810814,
-    "z": 19000,
-    "height": 58.108108108108112,
-    "width": 70.945945945945951,
-    "tabOrder": 19000
+    "x": 629.6511627906976,
+    "y": 59.30232558139535,
+    "z": 15000,
+    "height": 58.45070422535211,
+    "width": 85.91549295774648,
+    "tabOrder": 15000
   },
   "visual": {
     "visualType": "textbox",
